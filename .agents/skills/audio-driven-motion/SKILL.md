@@ -25,6 +25,7 @@ The motionfield graphs (MIT) use `{{PLACEHOLDER}}` strings. **Every** placeholde
 
 ## Rules
 - Trim the audio to the shot window (`ffmpeg -ss S -t D`). Frames = duration × fps, rounded to the model's lattice: 8n+1 for LTX, 4n+1 for Wan (unverified per graph).
+- `api/ltx2_audio_to_video.api.json`: the `LTX2_NAG` node (`994:820`) is set to `nag_scale: 0` (off). On ComfyUI core 0.47+ with the current KJNodes it fails with "Expected size 7680 but got size 3840" when NAG is on. Set it back to 11 once KJNodes ships a fix. The graph crops the audio to 1:05-2:05, so the input audio must be longer than 2:05.
 - Use clean vocals (stems) for the best sync. A full mix only works with the vocal-separation graph.
 - The face should be at least 25% of the frame height and frontal or three-quarter. Judge three frames and the mouth region with `still-qa`.
 - Weight licenses: Wan, InfiniteTalk and HuMo are listed as Apache-2.0 (unverified). LTX uses the Lightricks license (not OSI). The MelBand RoFormer license is unverified.

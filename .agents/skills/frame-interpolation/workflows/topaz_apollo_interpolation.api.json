@@ -1,0 +1,42 @@
+{
+ "1": {
+  "class_type": "LoadVideo",
+  "inputs": {
+   "file": ""
+  },
+  "_meta": {
+   "title": "Input video"
+  }
+ },
+ "2": {
+  "class_type": "TopazVideoEnhanceV2",
+  "inputs": {
+   "video": [
+    "1",
+    0
+   ],
+   "upscaler_model": "Disabled",
+   "interpolation_model": "apo-8",
+   "interpolation_model.interpolation_frame_rate": 60,
+   "interpolation_model.interpolation_slowmo": 1,
+   "interpolation_model.interpolation_duplicate": false,
+   "interpolation_model.interpolation_duplicate_threshold": 0.01,
+   "dynamic_compression_level": "Low"
+  },
+  "_meta": {
+   "title": "Topaz Apollo interpolation (paid Partner Node)"
+  }
+ },
+ "3": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "2",
+    0
+   ],
+   "filename_prefix": "interp/topaz_apollo",
+   "format": "mp4",
+   "format.codec": "h264"
+  }
+ }
+}

@@ -21,6 +21,8 @@ The valid trajectory names are the keys of the catalog in `assets/motionfield_no
 
 `workflows/ui/*.ui.json` are official Comfy-Org templates (MIT) in **UI format**, and most contain subgraphs. `comfy_client.py` refuses UI format. To use one: open it in ComfyUI, install the missing nodes and models that ComfyUI lists (they are also in `requirements.md`), then use **Workflow → Export (API)** to save it as `workflows/<name>.api.json`. Run `preflight.py` on the export and read off the node ids for `--set`. Node ids change when you export, so do not reuse ids from another graph.
 
+`api/wan_ati_trajectory.api.json` ships at 832x480 (nodes `110` width, `111` height) with a `WanVideoBlockSwap` node (`99:90`, 20 blocks). At the original 1280x1280 without block swap, the 14B model overflowed a 24 GB card into system memory and never finished. Raise the size only with more block swap.
+
 ## Picture to 3D to camera move (agentY design)
 `references/agentY-camera-move-control.md` (MIT) describes the chain: picture → depth mesh → keyed camera move → rendered clip → control video for Wan Fun Control or an LTX IC-LoRA. In this collection that chain is `image-to-3d` or `previs-control-passes`, then `control-to-video`. The agentY tool names in that file do not exist here.
 - Keep a move within about the depth of the picture. Moving further past the content shows holes.

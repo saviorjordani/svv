@@ -60,10 +60,10 @@ def main():
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--url"); g.add_argument("--object-info", help="saved /object_info JSON (offline)")
     a = p.parse_args()
-    info = json.load(open(a.object_info)) if a.object_info else get(a.url, "/object_info")
+    info = json.load(open(a.object_info, encoding="utf-8")) if a.object_info else get(a.url, "/object_info")
     bad = False
     for path in a.workflows:
-        wf = json.load(open(path))
+        wf = json.load(open(path, encoding="utf-8"))
         if "nodes" in wf:
             print(json.dumps({"workflow": path, "error": "UI format; preflight needs API format"})); bad = True; continue
         mn, mf, okf = check(wf, info)

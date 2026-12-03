@@ -97,7 +97,7 @@
  },
  "110": {
   "inputs": {
-   "value": 1280
+   "value": 832
   },
   "class_type": "PrimitiveInt",
   "_meta": {
@@ -106,7 +106,7 @@
  },
  "111": {
   "inputs": {
-   "value": 1280
+   "value": 480
   },
   "class_type": "PrimitiveInt",
   "_meta": {
@@ -349,6 +349,10 @@
    "lora": [
     "99:74",
     0
+   ],
+   "block_swap_args": [
+    "99:90",
+    0
    ]
   },
   "class_type": "WanVideoModelLoader",
@@ -380,6 +384,16 @@
    "title": "WanVideo Decode",
    "cnr_id": "ComfyUI-WanVideoWrapper",
    "ver": "d9b1f4d1a5aea91d101ae97a54714a5861af3f50"
+  }
+ },
+ "99:90": {
+  "class_type": "WanVideoBlockSwap",
+  "inputs": {
+   "blocks_to_swap": 20,
+   "offload_img_emb": false,
+   "offload_txt_emb": false,
+   "use_non_blocking": false,
+   "vace_blocks_to_swap": 0
   }
  }
 }

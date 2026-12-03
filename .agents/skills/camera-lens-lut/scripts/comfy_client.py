@@ -42,7 +42,7 @@ def _req(base, path, data=None, method=None, headers=None, raw=False, timeout=60
 
 
 def load_workflow(path, sets=()):
-    wf = json.load(open(path))
+    wf = json.load(open(path, encoding="utf-8"))
     if "nodes" in wf:
         sys.exit("UI-format workflow; export it with 'Save (API)' first")
     for s in sets:
@@ -59,7 +59,11 @@ def load_workflow(path, sets=()):
 
 
 def submit(base, wf, client_id=None):
-    r = _req(base, "/prompt", {"prompt": wf, "client_id": client_id or uuid.uuid4().hex})
+    body = {"prompt": wf, "client_id": client_id or uuid.uuid4().hex}
+    # Paid Partner Nodes (Topaz, MAGI-2, ...) need a Comfy account API key from platform.comfy.org
+    if os.environ.get("COMFY_ORG_API_KEY"):
+        body["extra_data"] = {"api_key_comfy_org": os.environ["COMFY_ORG_API_KEY"]}
+    r = _req(base, "/prompt", body)
     if r.get("node_errors"):
         raise RuntimeError(json.dumps(r["node_errors"]))
     return r["prompt_id"]

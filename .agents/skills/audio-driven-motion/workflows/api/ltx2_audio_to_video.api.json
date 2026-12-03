@@ -272,7 +272,7 @@
  },
  "994:820": {
   "inputs": {
-   "nag_scale": 11,
+   "nag_scale": 0,
    "nag_alpha": 0.25,
    "nag_tau": 2.5,
    "inplace": true,

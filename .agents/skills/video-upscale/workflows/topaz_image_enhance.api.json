@@ -1,0 +1,42 @@
+{
+ "1": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": ""
+  },
+  "_meta": {
+   "title": "Input image"
+  }
+ },
+ "2": {
+  "class_type": "TopazImageEnhanceV2",
+  "inputs": {
+   "image": [
+    "1",
+    0
+   ],
+   "model": "Wonder 3.5",
+   "model.enhancement_strength": "high",
+   "model.grain": false,
+   "model.grain_model": "silver",
+   "model.grain_strength": 0.5,
+   "model.grain_size": 1.0,
+   "model.grain_density": 0.5,
+   "output_width": 0,
+   "output_height": 2160
+  },
+  "_meta": {
+   "title": "Topaz Image Enhance (paid Partner Node)"
+  }
+ },
+ "3": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "2",
+    0
+   ],
+   "filename_prefix": "upscale/topaz_image"
+  }
+ }
+}

@@ -4,7 +4,10 @@ from pathlib import Path
 
 import torch
 
-PRESET_DIR = Path(__file__).resolve().parent.parent.parent / "presets"
+_HERE = Path(__file__).resolve().parent
+# presets/ next to this node (copied there on install); fall back to the skill's references/presets
+PRESET_DIR = next((d for d in (_HERE / "presets", _HERE.parent.parent / "references" / "presets",
+                               _HERE.parent.parent.parent / "presets") if d.is_dir()), _HERE / "presets")
 
 
 def _load():

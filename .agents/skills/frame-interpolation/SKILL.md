@@ -9,6 +9,8 @@ Run with `python scripts/comfy_client.py --url $COMFY_URL run workflows/<file> -
 
 Use `film_frame_interpolation.api.json`: set `1.file` to the clip and `9.multiplier` to 2, 3 or 4 (new fps = source fps × multiplier). The README is in `references/`.
 
+(Paid, optional) `topaz_apollo_interpolation.api.json` uses Topaz Apollo (`apo-8`) through a paid Partner Node on Comfy's cloud: set `1.file`, `2.interpolation_model.interpolation_frame_rate` (15-240) and `2.interpolation_model.interpolation_slowmo` (1-16). It costs Comfy credits, needs `COMFY_ORG_API_KEY`, and is used only when the user asks for Topaz or approves the spend.
+
 ## Rules
 - For slow motion, interpolate first, then play the result at the original fps in `film-assembly`.
 - FILM smears fast occlusions and whip pans. Run `still-qa` on the middle frames of any shot with fast motion.
